@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise library · TrainrSync</title>
+<style>
+:root{color-scheme:dark;--ink:#100f0e;--tile:#1a1715;--text:#f8f5ef;--muted:#bdb6af;--line:#3b3530;--ember:#ff7249;--rust:#b15835;--field:#211e1b}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+body:has(dialog[open]){overflow:hidden}
+main,header{max-width:1520px;margin:auto;width:92%}
+header,nav,.brand,.heading,.meta,.modes,.controls,.resources,.links,.section-title,.actions{display:flex;align-items:center;gap:14px}
+header,.heading,.section-title,nav{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;letter-spacing:-.8px;font-weight:680;gap:10px}
+.brand svg{width:35px;height:auto}
+a{color:inherit;text-decoration-color:#73665e;text-underline-offset:4px}
+a:hover,button:hover{color:var(--ember)}
+a,button,input,select{touch-action:manipulation}
+button,input,select,a.link{border:1px solid var(--line);border-radius:10px;background:var(--field);font:inherit;font-size:15px;color:inherit;height:46px;padding:0 15px}
+button,a.link{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:580}
+button:hover,a.link:hover{border-color:var(--ember)}
+:focus-visible{outline:3px solid #ffa882;outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,4.5vw,62px);line-height:1.12;font-weight:650;letter-spacing:-.055em}
+.heading{margin:48px 0 30px;align-items:flex-end;flex-wrap:wrap}
+.kicker{color:var(--ember);font:bold 13px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.heading .kicker{margin-bottom:11px}
+.meta,.count,.review small,footer{color:var(--muted);font-size:14px}
+.meta{gap:18px;margin:0 0 4px;flex-wrap:wrap}
+.dot:before{content:"";display:inline-block;background:#ff5a2f;border-radius:50%;width:11px;height:11px;margin-right:8px}
+.assist:before{background:var(--rust)}
+.filters{display:grid;grid-template-columns:minmax(180px,1.4fr) repeat(4,minmax(125px,1fr));gap:12px}
+.filters>*{min-width:0;width:100%}
+input::placeholder{color:var(--muted)}
+select{cursor:pointer}
+.section-title{margin:18px 0;min-height:30px}
+#clear{background:none;padding:0;border:0;height:auto;color:var(--ember)}
+[hidden]{display:none!important}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:22px 16px}
+.card{border-radius:17px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:0;align-items:stretch;height:auto;background:var(--tile);border:1px solid #2a2623;padding:0;overflow:hidden;text-align:left;min-width:0}
+.card:hover{border-color:#80503b;color:inherit}
+.card img{width:90%;margin:6% 5% 2%;height:auto;aspect-ratio:1;object-fit:contain}
+.card .num,.play{position:absolute;background:#211e1cd9;border:1px solid #463e3988;border-radius:30px;display:grid;place-items:center}
+.card .num{top:12px;left:12px;font:12px/1.5 ui-monospace,monospace;color:#d5cec7;padding:3px 8px}
+.play{top:10px;right:10px;width:34px;height:34px}
+.play svg{fill:var(--text);width:12px}
+.card:hover .play{background:var(--ember)}
+.card:hover .play svg{fill:var(--ink)}
+.caption{border-top:1px solid #322e29;padding:15px 17px 18px;font-size:17px;letter-spacing:-.3px;line-height:1.24}
+.target{font-size:14px;letter-spacing:0;font-weight:440;color:var(--muted);display:block;margin-top:8px}
+.target:before{width:8px;height:8px}
+#empty{padding:64px 0;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin:38px 0;padding:23px 0;max-width:890px}
+dialog{padding:0;max-width:min(1130px,94vw);max-height:94dvh;border:1px solid var(--line);background:var(--ink);border-radius:22px;color:inherit;width:100%;overscroll-behavior:contain}
+dialog::backdrop{background:#050403db}
+nav{padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ink);z-index:1}
+nav button,.controls button,.modes button{height:39px;font-size:14px;padding:0 12px}
+.actions{gap:8px}
+#close{font-size:25px;line-height:1;width:40px;background:transparent}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(335px,38%);align-items:start}
+.media{background:var(--tile);align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0}
+video,#map{display:block;width:100%;height:auto;max-height:calc(92dvh - 153px);aspect-ratio:1;object-fit:contain}
+.controls{justify-content:space-between;padding:10px 16px 15px;color:var(--muted);font-size:14px;gap:8px}
+#fast[aria-pressed=true],.modes [aria-pressed=true]{background:#f4efe8;color:var(--ink);border-color:transparent}
+.detail{padding:26px;min-width:0}
+.modes{gap:6px;margin:0 0 27px}
+.modes button{flex:1;white-space:nowrap}
+h2{font-size:clamp(26px,3vw,37px);letter-spacing:-.045em;line-height:1.1;margin:9px 0 12px}
+#setup,#regionNote,.resources,.review{color:var(--muted);font-size:15px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 22px;margin:24px 0;padding:20px 0;border-block:1px solid var(--line);font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0}
+.review strong{display:block;font-size:15px;color:#d4e3c9;margin-bottom:9px}
+.review small{display:block;margin-top:12px;font-size:13px}
+.resources{margin-top:24px;flex-wrap:wrap}
+#problem{padding:20px}
+@media(max-width:950px){
+.filters{grid-template-columns:1fr 1fr}
+.viewer{grid-template-columns:1fr}
+video,#map{max-height:50dvh}
+dialog{max-width:min(94vw,650px)}
+.detail{padding:20px}
+.modes{margin-bottom:18px}
+}
+@media(max-width:600px){
+.brand{font-size:18px;gap:6px}
+.brand svg{width:29px}
+header{height:69px}
+.links{gap:10px;font-size:13px}
+a.link{padding:0 10px;font-size:13px;height:38px}
+.heading{margin:27px 0 19px}
+.filters{gap:8px}
+.filters>*{font-size:15px;padding:0 8px}
+#grid{grid-template-columns:1fr 1fr;gap:10px}
+.caption{padding:11px;font-size:15px}
+.target{font-size:13px}
+.play{width:24px;height:24px;top:6px;right:6px}
+.play svg{width:9px}
+.card .num{top:6px;left:6px;font-size:10px;padding:1px 4px}
+.card img{margin:12% 5% 5%}
+nav{padding:10px 12px;gap:6px}
+nav button{font-size:13px;padding:0 9px}
+.resources{font-size:14px}
+}
+#showNew{font-size:14px;color:#dfd5ca;cursor:pointer}
+#new{width:auto;height:auto;accent-color:#ff865a;vertical-align:middle}
+#guide{line-height:1.5;font-size:15px;margin:14px 0;color:#e1d7d0}
+#guide summary{cursor:pointer;font-weight:600;color:#ffa987}
+#guide li{margin:.45em 0}
+#guide ol,#guide ul{padding-left:1.35em}
+@media(max-width:940px){.filters{grid-template-columns:1fr 1fr}.filters #search{grid-column:1/-1}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#ff9569"
+stroke-width="4" stroke-linecap="round"><path d="M3 18h30M7 12v12M12 8v20M24 8v20M29 12v12"/></svg>TrainrSync</div>
+<div class="links"><a href="Reviews.csv" download>Reviews</a><a class="link" href="Overview.jpg">Overview <span aria-hidden="true">↗</span></a></div>
+</header>
+<main>
+<div class="heading">
+<div><p id="total" class="kicker"></p><h1>Exercise library</h1></div>
+<div class="meta"><span class="dot">Working</span><span class="dot assist">Assisting</span></div>
+</div>
+<div class="filters">
+<input type="search" id="search" aria-label="Search by name or number" placeholder="Search exercises">
+<select id="focus" aria-label="Training focus" hidden><option value="">All goals</option></select>
+<select id="muscle" aria-label="Working muscle"><option value="">All working muscles</option></select>
+<select id="equipment" aria-label="Equipment"><option value="">All equipment</option></select>
+<select id="family" aria-label="Movement"><option value="">All movements</option></select>
+</div>
+<div class="section-title"><span class="count" id="count" role="status"></span><label id="showNew" hidden><input id="new" type="checkbox"> New exercises only</label><button id="clear" hidden>Clear filters</button></div>
+<div id="grid"></div>
+<p id="empty" hidden>No matching exercises. Clear the filters to see the full library.</p>
+<footer>Open Exercise Library by TrainrSync · <a href="MEDIA-LICENSE.md">CC BY 4.0</a> · <a href="catalog.json" download>Catalog JSON</a><br><br>Each exercise was checked by an AI agent who did not create it. The colors show intended muscle targets. The reviews cover animation and equipment and do not constitute clinical validation.</footer>
+</main>
+<dialog id="dialog" aria-labelledby="title">
+<nav>
+<span id="number" class="kicker"></span>
+<div class="actions"><button id="prev" aria-label="Previous exercise">← Prev</button><button id="next" aria-label="Next exercise">Next →</button><button id="close" aria-label="Close exercise" autofocus>×</button></div>
+</nav>
+<div class="viewer">
+<div class="media">
+<video id="player" controls loop muted playsinline preload="metadata" aria-label="Exercise demonstration"></video>
+<img hidden id="map" alt="">
+<p id="problem" role="alert" hidden>Playback unavailable. Open the MP4 or review the pose sheet below.</p>
+<div class="controls">
+<span id="phase"></span><button id="fast" aria-pressed="false" aria-label="Half speed">0.5× speed</button>
+</div>
+</div>
+<div class="detail">
+<div class="modes"><button id="motion" aria-pressed="true">Exercise</button><button id="targets" aria-pressed="false">Muscle map</button></div>
+<p class="kicker" id="movement"></p><h2 id="title"></h2>
+<p id="setup"></p>
+<dl><dt class="dot">Working</dt><dd id="work"></dd><dt class="dot assist">Assisting</dt><dd id="assist"></dd></dl>
+<p id="regionNote" hidden></p>
+<details id="guide" hidden><summary>How to perform it</summary><ol id="steps"></ol><strong>Common mistakes</strong><ul id="mistakes"></ul></details>
+<div class="review"><strong>✓ Independently reviewed</strong><p id="note"></p><small id="by"></small></div>
+<div class="resources"><a id="proof" target="_blank" rel="noopener">Pose sheet ↗</a><a id="file" download>Download MP4</a></div>
+</div>
+</div>
+</dialog>
+<script>
+'use strict'
+const catalog = /*CATALOG*/
+const el = id => document.getElementById(id)
+const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1)
+const number = x => String(x.number).padStart(3,'0')
+const query = s => s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const player = el('player'), dialog = el('dialog')
+const filters = ['search','muscle','equipment','family','focus'].map(el)
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+let results = [], current = null, slow = false, mapMode = false
+function options(id, values) {
+  for (const v of [...new Set(values)].sort()) el(id).add(new Option(capitalize(v),v))
+}
+const newOnly=el('new')
+const goals=catalog.map(x=>x.focus).filter(Boolean)
+el('focus').hidden=!goals.length
+el('showNew').hidden=!catalog.some(x=>x.collection==='extension')
+options('focus',goals)
+options('muscle',catalog.flatMap(x => x.primary_muscles))
+options('equipment',catalog.map(x => x.group))
+options('family',catalog.map(x => x.family))
+el('total').textContent = catalog.length+' exercises   ·   HD'
+function card(x) {
+  const button=document.createElement('button')
+  button.className='card'
+  button.innerHTML='<img loading="lazy" width="340" height="340" alt=""><span class="num"></span><span aria-hidden="true" class="play"><svg viewBox="0 0 12 14"><path d="M1 1L11 7 1 13Z"/></svg></span><span class="caption"><span></span><span class="dot target"></span></span>'
+  button.querySelector('img').src=x.work_pose
+  button.querySelector('.num').textContent=number(x)
+  button.querySelector('.caption span').textContent=x.name
+  button.querySelector('.target').textContent=capitalize(x.primary_muscles.join(', '))
+  button.onclick=()=>show(x)
+  return button
+}
+function refresh(){
+  const [search,muscle,equipment,family,focus]=filters.map(x=>x.value)
+  const words=query(search).split(' ')
+  results=catalog.filter(x=>{
+    const text=query([number(x),x.name,x.equipment,x.setup,x.family,x.focus,x.level,x.category,x.focus==='Physical therapy'?'pt':'',...x.primary_muscles,...x.secondary_muscles].join(' '))
+    return words.every(w=>text.includes(w)) && (!muscle || x.primary_muscles.includes(muscle))
+      && (!equipment || x.group===equipment) && (!family || x.family===family)
+      && (!focus || x.focus===focus) && (!newOnly.checked || x.collection==='extension')
+  })
+  el('grid').replaceChildren(...results.map(card))
+  el('empty').hidden=results.length>0
+  el('clear').hidden=!newOnly.checked && !filters.some(f=>f.value)
+  el('count').textContent=results.length+' of '+catalog.length+' exercises'
+}
+filters.forEach(f=>f.oninput=refresh)
+newOnly.onchange=refresh
+el('clear').onclick=()=>{newOnly.checked=false; filters.forEach(f=>f.value=''); refresh(); el('search').focus()}
+function phase(){
+  if(!current) return
+  const sided=current.sides||current.unilateral?.length
+  const side=player.currentTime<current.duration/2?'Right side':'Left side'
+  el('phase').textContent=mapMode?'Front and back · Both sides':(sided?side+' · ':'')+current.duration+' s'
+}
+function speed(){
+  player.defaultPlaybackRate=player.playbackRate=slow ? 0.5 : 1
+  el('fast').setAttribute('aria-pressed',String(slow))
+}
+function mode(map){
+  mapMode=map
+  el('map').hidden=!map
+  player.hidden=el('fast').hidden=map
+  el('motion').setAttribute('aria-pressed',String(!map))
+  el('targets').setAttribute('aria-pressed',String(map))
+  if(map) player.pause()
+  else if(!reduced.matches) player.play().catch(()=>{})
+  phase()
+}
+function show(x){
+  current=x
+  el('number').textContent='No. '+number(x)+' · '+(results.indexOf(x)+1)+' of '+results.length
+  el('title').textContent=x.name
+  el('movement').textContent=[...new Set([x.focus,x.family,x.level].filter(Boolean))].join(' · ')
+  el('regionNote').hidden=!x.region_note
+  el('regionNote').textContent=x.region_note||''
+  el('guide').hidden=!x.instructions?.length
+  el('guide').open=false
+  for(const [id,lines] of [['steps',x.instructions],['mistakes',x.mistakes]]){
+    el(id).replaceChildren(...(lines||[]).map(text=>{
+      const item=document.createElement('li')
+      item.textContent=text
+      return item
+    }))
+  }
+  el('setup').textContent=x.setup||x.equipment
+  el('work').textContent=capitalize(x.primary_muscles.join(', '))
+  el('assist').textContent=capitalize(x.secondary_muscles.join(', '))||'None'
+  el('note').textContent=x.review.note
+  el('by').textContent='Source · '+capitalize(x.author)+'    /    Review agent · '+capitalize(x.review.reviewer)
+  el('file').href=x.video
+  el('file').download=x.key+'.mp4'
+  el('proof').href=x.proof
+  el('map').src=x.map
+  el('map').alt='Front and back target areas for '+x.name
+  el('next').disabled=el('prev').disabled=results.length<2
+  el('problem').hidden=true
+  player.pause()
+  player.poster=x.start
+  player.src=x.video
+  speed()
+  if(!dialog.open) dialog.showModal()
+  dialog.scrollTop=0
+  mode(mapMode)
+}
+function move(n){
+  if(results.length>1) show(results[(results.indexOf(current)+n+results.length)%results.length])
+}
+el('fast').onclick=()=>{slow=!slow; speed()}
+el('motion').onclick=()=>mode(false)
+el('targets').onclick=()=>mode(true)
+el('prev').onclick=()=>move(-1)
+el('next').onclick=()=>move(1)
+el('close').onclick=()=>dialog.close()
+player.ontimeupdate=phase
+player.onseeked=phase
+player.onerror=()=>{if(dialog.open && player.hasAttribute('src')) el('problem').hidden=false}
+dialog.onclose=()=>{player.pause(); player.removeAttribute('src'); player.load(); current=null; mapMode=false}
+dialog.onkeydown=e=>{
+  if(e.target===player) return
+  if(e.key==='ArrowLeft') move(-1)
+  if(e.key==='ArrowRight') move(1)
+}
+refresh()
+</script>
+</body>
+</html>
