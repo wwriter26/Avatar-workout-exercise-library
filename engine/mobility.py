@@ -357,17 +357,24 @@ def supine(i,p,t,q):
     else:
         chest(p,Z*(.706 if i==703 else .123),-90,head=4,pelvis=-84)
     grips={}
+    if i==687:
+        # The crossing knee travels toward +Y. Turn the gaze the other way.
+        p['head']=compose(p['head'],yaw(O,-52*q))
     if i==650:freeleg(p,1,151+21*q,69,-22)
     for s in BOTH:
         y=s*Y
         if i==645 and s==-1:freeleg(p,s,177,92+76*q,-44)
         elif i==647:freeleg(p,s,173,171,-55,(13+36*q)*s)
-        elif i==695:freeleg(p,s,129,55,-43,(36+16*q)*s,-(36+16*q)*s)
+        elif i==695:
+            # Touch the soles along the midline and rotate the knees about fixed ankles.
+            planted(p,s,v(.382,.09*s,.057),rx(-90*s),rx(-s*(39+23*q))[:,2])
         elif i in (650,697) and s==-1:freeleg(p,s,152+9*q,104,-63,-38,61)
         elif i in (650,697) and s==1:freeleg(p,s,151+21*q,69,-22)
         elif i in (676,683,686,692,698) and s==-1:
             spread=-38*q if i==683 else 43*q if i==686 else 0
-            freeleg(p,s,143+31*q,136+32*q,-37,spread)
+            shin=136+32*q
+            ankle=freeleg(p,s,143+31*q,shin,-shin,spread)
+            p['foot-1']=compose(rotate_y(-shin,ankle),rx(spread))
         elif i in (687,696) and s==-1:
             freeleg(p,s,156,68,-53,12+52*q,3+48*q)
         elif i==703 and s==-1:freeleg(p,s,75-3*q,-56-16*q,52+12*q,-12,-5)
@@ -401,7 +408,13 @@ def supine(i,p,t,q):
         elif i in STRAP:grips[s]=wrist(p,s,v(-.19,.133*s,.387),y-Z,Z,-y)
         elif i in (696,687,755):extend(p,s,y-.065*Z,X,-Z)
         else:wrist(p,s,v(.055,.225*s,.029),y,X,-Z)
-    if i in STRAP:band(p,p['foot-1'],grips)
+    if i in STRAP:
+        # Follow the ball of the foot as the raised leg opens or crosses.
+        foot=p['foot-1']
+        a=at(foot,v(.142,0,-.093))
+        width=.061*foot[:,1]
+        p['strap']=frame(a-width,foot[:,0],-foot[:,2],2*width)
+        for s in BOTH:line(p,'band'+str(s),a+s*width,grips[s])
 
 
 def side_lying(i,p,t,q):

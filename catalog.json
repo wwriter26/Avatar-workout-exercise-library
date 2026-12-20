@@ -3986,8 +3986,8 @@
     "scene": "v2-cable-crunch",
     "review": {
       "status": "pass",
-      "note": "The rope tracks beside the head as the kneeling torso folds forward.",
-      "reviewer": "pull"
+      "note": "The rope clears the head by at least 51 mm as the ribs descend over fixed hips and knees.",
+      "reviewer": "legs"
     },
     "video": "loops/095.mp4",
     "proof": "proof/095.jpg",
@@ -4308,8 +4308,8 @@
     "scene": "v2-kettlebell-thruster",
     "review": {
       "status": "pass",
-      "note": "The paired kettlebells leave the shoulder rack as the squat extends.",
-      "reviewer": "pull"
+      "note": "The squat drives both bells from shoulder height to full overhead extension in one continuous rise.",
+      "reviewer": "legs"
     },
     "video": "loops/103.mp4",
     "proof": "proof/103.jpg",
@@ -4353,8 +4353,8 @@
     "scene": "v2-farmer-s-walk",
     "review": {
       "status": "pass",
-      "note": "Each side carries a loaded handle clear of the alternating strides.",
-      "reviewer": "pull"
+      "note": "Both handles remain level beside the thighs as the stride alternates under a tall trunk.",
+      "reviewer": "legs"
     },
     "video": "loops/104.mp4",
     "proof": "proof/104.jpg",
@@ -4398,8 +4398,8 @@
     "scene": "v2-sled-push",
     "review": {
       "status": "pass",
-      "note": "Both hands stay on the uprights as the feet drive the loaded sled.",
-      "reviewer": "pull"
+      "note": "The hands stay fixed on separate posts as the forward lean holds through alternating pushes.",
+      "reviewer": "legs"
     },
     "video": "loops/105.mp4",
     "proof": "proof/105.jpg",
@@ -27948,15 +27948,15 @@
       117,
       21,
       0.05647,
-      0.47689,
+      0.48456,
       1.84494
     ],
     "cycle": true,
     "scene": "v2-hamstring-stretch",
     "review": {
       "status": "pass",
-      "note": "The flexible strap follows the raised forefoot while the other leg stays grounded.",
-      "reviewer": "press"
+      "note": "Both strap ends stay taut across the forefoot as the straight leg rises over the hip.",
+      "reviewer": "legs"
     },
     "video": "loops/676.mp4",
     "proof": "proof/676.jpg",
@@ -28215,16 +28215,16 @@
     "camera": [
       36,
       21,
-      0.12438,
-      0.26864,
-      1.37965
+      0.07284,
+      0.33495,
+      1.44743
     ],
     "cycle": true,
     "scene": "v2-intermediate-groin-stretch",
     "review": {
       "status": "pass",
-      "note": "Flexible strap remains looped over the shoe as the straight leg opens outward.",
-      "reviewer": "press"
+      "note": "The raised foot rotates with the outward sweep and the strap stays across the sole.",
+      "reviewer": "legs"
     },
     "video": "loops/683.mp4",
     "proof": "proof/683.jpg",
@@ -28299,8 +28299,8 @@
     "scene": "v2-iron-crosses-stretch",
     "review": {
       "status": "pass",
-      "note": "The bent knee swings behind a prone trunk with both arms spread.",
-      "reviewer": "pull"
+      "note": "The raised heel sweeps across the back while both arms remain extended on the floor.",
+      "reviewer": "legs"
     },
     "video": "loops/685.mp4",
     "proof": "proof/685.jpg",
@@ -28330,15 +28330,15 @@
       56,
       21,
       0.10544,
-      0.41171,
+      0.48001,
       1.82364
     ],
     "cycle": true,
     "scene": "v2-it-band-and-glute-stretch",
     "review": {
       "status": "pass",
-      "note": "The foot strap stays looped while the straight leg crosses the body.",
-      "reviewer": "pull"
+      "note": "The strap follows the forefoot across the midline while the shoulders remain down.",
+      "reviewer": "legs"
     },
     "video": "loops/686.mp4",
     "proof": "proof/686.jpg",
@@ -28365,18 +28365,18 @@
     "secondary_muscles": [],
     "seconds": 4.8,
     "camera": [
-      119,
-      21,
-      -0.03299,
-      0.16851,
-      1.98035
+      70,
+      35,
+      0.09355,
+      0.20567,
+      2.02291
     ],
     "cycle": true,
     "scene": "v2-knee-across-the-body",
     "review": {
       "status": "pass",
-      "note": "A bent knee rolls across the body over the grounded opposite leg.",
-      "reviewer": "pull"
+      "note": "The head turns away from the crossing knee while both arms stay open on the floor.",
+      "reviewer": "legs"
     },
     "video": "loops/687.mp4",
     "proof": "proof/687.jpg",
@@ -28415,8 +28415,8 @@
     "scene": "v2-knee-circles",
     "review": {
       "status": "pass",
-      "note": "The knees shift together in a compact circle above adjacent feet.",
-      "reviewer": "pull"
+      "note": "Both knees trace a small circle over steady feet with the hands resting on the hips.",
+      "reviewer": "legs"
     },
     "video": "loops/688.mp4",
     "proof": "proof/688.jpg",
@@ -28453,8 +28453,8 @@
     "scene": "v2-kneeling-forearm-stretch",
     "review": {
       "status": "pass",
-      "note": "Reversed fingers point toward the knees during a gentle backward shift.",
-      "reviewer": "pull"
+      "note": "The hands point back toward the knees and stay flat as the body rocks back.",
+      "reviewer": "legs"
     },
     "video": "loops/689.mp4",
     "proof": "proof/689.jpg",
@@ -28491,8 +28491,8 @@
     "scene": "v2-kneeling-hip-flexor",
     "review": {
       "status": "pass",
-      "note": "A tall half-kneeling trunk advances over the fixed front foot.",
-      "reviewer": "pull"
+      "note": "The hips shift forward over a flat front foot with the rear knee planted.",
+      "reviewer": "legs"
     },
     "video": "loops/690.mp4",
     "proof": "proof/690.jpg",
@@ -28529,8 +28529,8 @@
     "scene": "v2-latissimus-dorsi-smr",
     "review": {
       "status": "pass",
-      "note": "The upper arm reaches overhead while the roller supports the highlighted side.",
-      "reviewer": "pull"
+      "note": "The long overhead reach leaves the side of the rib cage in contact with the roller.",
+      "reviewer": "legs"
     },
     "video": "loops/691.mp4",
     "proof": "proof/691.jpg",
@@ -28559,16 +28559,16 @@
     "camera": [
       117,
       21,
-      -0.02286,
-      0.4913,
-      1.68682
+      -0.07828,
+      0.50044,
+      1.57635
     ],
     "cycle": true,
     "scene": "v2-leg-up-hamstring-stretch",
     "review": {
       "status": "pass",
-      "note": "One foot stays down while the opposite sole turns upward over a long leg.",
-      "reviewer": "pull"
+      "note": "The raised sole faces the ceiling at the top and the opposite foot remains flat.",
+      "reviewer": "legs"
     },
     "video": "loops/692.mp4",
     "proof": "proof/692.jpg",
@@ -28605,8 +28605,8 @@
     "scene": "v2-looking-at-ceiling",
     "review": {
       "status": "pass",
-      "note": "Both hands remain at the heels while the head tips upward.",
-      "reviewer": "pull"
+      "note": "Both hands stay at the heels as the chest opens and the gaze turns upward.",
+      "reviewer": "legs"
     },
     "video": "loops/693.mp4",
     "proof": "proof/693.jpg",
@@ -28643,8 +28643,8 @@
     "scene": "v2-lower-back-smr",
     "review": {
       "status": "pass",
-      "note": "The offset roller stays beneath the low back during the short weight shift.",
-      "reviewer": "pull"
+      "note": "The folded arms and bent legs stay steady as the offset lower back rolls a short distance.",
+      "reviewer": "legs"
     },
     "video": "loops/694.mp4",
     "proof": "proof/694.jpg",
@@ -28671,18 +28671,18 @@
     "secondary_muscles": [],
     "seconds": 4.8,
     "camera": [
-      36,
-      21,
-      0.29494,
-      0.44069,
-      1.60393
+      70,
+      35,
+      0.27314,
+      0.45716,
+      2.38775
     ],
     "cycle": true,
     "scene": "v2-lying-bent-leg-groin",
     "review": {
       "status": "pass",
-      "note": "The facing helper now follows the opening knees with separate hands.",
-      "reviewer": "pull"
+      "note": "The soles meet and stay centered as the partner follows both knees outward.",
+      "reviewer": "legs"
     },
     "video": "loops/695.mp4",
     "proof": "proof/695.jpg",
@@ -28719,8 +28719,8 @@
     "scene": "v2-lying-crossover",
     "review": {
       "status": "pass",
-      "note": "The helper reaches the opposite shoulder and crossed knee during the twist.",
-      "reviewer": "pull"
+      "note": "One partner hand stays near the shoulder as the other guides the bent knee across.",
+      "reviewer": "legs"
     },
     "video": "loops/696.mp4",
     "proof": "proof/696.jpg",
@@ -28757,8 +28757,8 @@
     "scene": "v2-lying-glute",
     "review": {
       "status": "pass",
-      "note": "Both partner hands follow the bent shin and outer ankle.",
-      "reviewer": "pull"
+      "note": "The helper follows the crossed shin at the ankle and knee while the pelvis stays grounded.",
+      "reviewer": "legs"
     },
     "video": "loops/697.mp4",
     "proof": "proof/697.jpg",
@@ -28785,18 +28785,18 @@
     "secondary_muscles": [],
     "seconds": 4.8,
     "camera": [
-      56,
-      21,
-      0.10544,
-      0.3836,
-      1.82364
+      -90,
+      12,
+      0.1,
+      0.61257,
+      2.13848
     ],
     "cycle": true,
     "scene": "v2-lying-hamstring",
     "review": {
       "status": "pass",
-      "note": "The helper supports the lifted ankle through a small hamstring stretch.",
-      "reviewer": "pull"
+      "note": "The helper cups the ankle as the straight leg rises with the shoe aligned to the shin.",
+      "reviewer": "legs"
     },
     "video": "loops/698.mp4",
     "proof": "proof/698.jpg",
@@ -28833,8 +28833,8 @@
     "scene": "v2-lying-prone-quadriceps",
     "review": {
       "status": "pass",
-      "note": "The new profile shows the helper's ankle and knee contacts throughout the prone stretch.",
-      "reviewer": "pull"
+      "note": "The helper guides the heel toward the hip while the prone thigh remains against the floor.",
+      "reviewer": "legs"
     },
     "video": "loops/699.mp4",
     "proof": "proof/699.jpg",
@@ -28873,8 +28873,8 @@
     "scene": "v2-middle-back-stretch",
     "review": {
       "status": "pass",
-      "note": "Stable hips frame a slow side-to-side trunk rotation.",
-      "reviewer": "pull"
+      "note": "The chest turns both ways above planted feet while both hands stay at the waist.",
+      "reviewer": "legs"
     },
     "video": "loops/700.mp4",
     "proof": "proof/700.jpg",
@@ -28911,8 +28911,8 @@
     "scene": "v2-neck-smr",
     "review": {
       "status": "pass",
-      "note": "The small roller stays under the neck with the hands down beside the torso.",
-      "reviewer": "pull"
+      "note": "The short roller stays beside the base of the skull during a small controlled shift.",
+      "reviewer": "legs"
     },
     "video": "loops/701.mp4",
     "proof": "proof/701.jpg",
@@ -28949,8 +28949,8 @@
     "scene": "v2-on-your-side-quad-stretch",
     "review": {
       "status": "pass",
-      "note": "The upper hand stays by the shoe through the corrected side-lying pull.",
-      "reviewer": "pull"
+      "note": "The top hand follows the ankle toward the glute while the bent lower leg provides balance.",
+      "reviewer": "legs"
     },
     "video": "loops/702.mp4",
     "proof": "proof/702.jpg",
@@ -28987,8 +28987,8 @@
     "scene": "v2-on-your-back-quad-stretch",
     "review": {
       "status": "pass",
-      "note": "The hanging leg clears the bench edge while its foot is held back.",
-      "reviewer": "pull"
+      "note": "The hanging shin clears the bench frame and the hand stays on the foot through the bend.",
+      "reviewer": "legs"
     },
     "video": "loops/703.mp4",
     "proof": "proof/703.jpg",
@@ -29025,8 +29025,8 @@
     "scene": "v2-one-arm-against-wall",
     "review": {
       "status": "pass",
-      "note": "An elevated arm braces against the wall as the chest moves toward it.",
-      "reviewer": "pull"
+      "note": "The bent arm stays braced against the wall rail as the torso turns away.",
+      "reviewer": "legs"
     },
     "video": "loops/704.mp4",
     "proof": "proof/704.jpg",
