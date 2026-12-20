@@ -1,8 +1,19 @@
-# Open Exercise Library
+# TrainrSync-open-exercise-library
 
 TrainrSync's collection of 1,510 animated exercise demonstrations. Each record has a stable number, a motion rig, a fitted camera, and separate primary and assisting targets. The 600 entries numbered 911 through 1510 also have written instructions and common mistakes.
 
 ![A selection of exercise demonstrations from the library](Overview.jpg)
+
+## Get the library
+
+Browse the [exercise catalog](catalog.json) or clone the repository to generate your own animations.
+
+```sh
+git clone https://github.com/wwriter26/TrainrSync-open-exercise-library.git
+cd TrainrSync-open-exercise-library
+```
+
+For a pre-rendered gallery, check [GitHub Releases](https://github.com/wwriter26/TrainrSync-open-exercise-library/releases) for the full library ZIP. You can also build a gallery locally by following the steps below.
 
 ## Browse offline
 
